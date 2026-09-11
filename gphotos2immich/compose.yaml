@@ -25,6 +25,9 @@ services:
     # host-Netz gegen die bekannten QNAP-Container-DNS-Aussetzer (gleicher Fix
     # wie beim Vaultwarden-Backup). Erreicht damit auch Immich auf .100:2283.
     network_mode: host
+    # Seit dem Image-Rebuild vom 06.09.2026 gehoert /app root:root (755); der Entrypoint
+    # schreibt /app/config.json und scheiterte als User "app" (Restart-Schleife). Daher root.
+    user: "0"
     # $$ escaped die Compose-Interpolation, damit die Shell im Container die
     # Variable aufloest. Ohne gueltige Variable bricht der Start bewusst ab,
     # statt mit leerer Konfiguration weiterzulaufen.
