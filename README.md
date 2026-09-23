@@ -9,6 +9,7 @@ Docker Compose Stacks für QNAP NAS (192.168.1.100).
 | audiobookshelf | Audiobook & Podcast Server | - |
 | chromium-browser | Webtop mit GPU (NVIDIA) | ✅ |
 | eclipse-mosquitto | MQTT Broker | - |
+| forgejo | Git-Server (Forgejo, Web :3030, SSH :2222) | - |
 | gluetun | VPN (Mullvad) + *arr Stack | ✅ |
 | gphotos2immich | Google-Photos-Shared-Alben → Immich | ✅ |
 | home-assistant | Smart Home | - |
