@@ -80,8 +80,8 @@ services:
       - DOWNLOAD_INCOMPLETE_PATH=/app/incomplete
       - CATEGORIES=tv,movies
     volumes:
-      - sabnzbd-downloads:/downloads
-      - sabnzbd-incomplete-downloads:/app/incomplete
+      - "/share/ZFS19_DATA/Downloads/sabnzbd/complete:/downloads"
+      - "/share/ZFS19_DATA/Downloads/sabnzbd/incomplete:/app/incomplete"
       - mediathekarr-config:/config
     restart: unless-stopped
 
@@ -97,7 +97,7 @@ services:
       - sonarr-config:/config
       - "/share/ZFS3_DATA/Multimedia/Serien u.ä:/tv"
       - "/share/external/.nd/1000/09031e4d7-fe6c-4f44-af2b-865d0f068386/tv:/tv-ext"
-      - sabnzbd-downloads:/downloads
+      - "/share/ZFS19_DATA/Downloads/sabnzbd/complete:/downloads"
     restart: unless-stopped
 
   radarr:
@@ -112,7 +112,7 @@ services:
       - radarr-config:/config
       - "/share/ZFS3_DATA/Multimedia/Filme HD 2:/movies"
       - "/share/external/.nd/1000/09031e4d7-fe6c-4f44-af2b-865d0f068386/movies:/movies-ext"
-      - sabnzbd-downloads:/downloads
+      - "/share/ZFS19_DATA/Downloads/sabnzbd/complete:/downloads"
     restart: unless-stopped
 
   sabnzbd:
@@ -126,8 +126,8 @@ services:
       - TZ=Europe/Berlin
     volumes:
       - sabnzbd-config:/config
-      - sabnzbd-downloads:/downloads
-      - sabnzbd-incomplete-downloads:/incomplete-downloads
+      - "/share/ZFS19_DATA/Downloads/sabnzbd/complete:/downloads"
+      - "/share/ZFS19_DATA/Downloads/sabnzbd/incomplete:/incomplete-downloads"
     networks:
       - default
       - proxy-net
@@ -166,7 +166,7 @@ services:
     volumes:
       - lidarr-config:/config
       - /share/ZFS3_DATA/Multimedia/Musik:/music
-      - sabnzbd-downloads:/downloads
+      - "/share/ZFS19_DATA/Downloads/sabnzbd/complete:/downloads"
     restart: unless-stopped
 
   readarr:
@@ -181,7 +181,7 @@ services:
       - readarr-config:/config
       - /share/ZFS3_DATA/Multimedia/AudioBooks:/audiobooks
       - /share/ZFS3_DATA/Multimedia/Books:/books
-      - sabnzbd-downloads:/downloads
+      - "/share/ZFS19_DATA/Downloads/sabnzbd/complete:/downloads"
     restart: unless-stopped
 
   # ------------  Bazarr  ------------
@@ -229,10 +229,6 @@ volumes:
   radarr-config:
     external: true
   sabnzbd-config:
-    external: true
-  sabnzbd-downloads:
-    external: true
-  sabnzbd-incomplete-downloads:
     external: true
   lidarr-config:
     external: true
