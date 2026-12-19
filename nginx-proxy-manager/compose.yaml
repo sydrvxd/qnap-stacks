@@ -33,7 +33,10 @@ services:
     networks:
       qnet-static-eth0-79e6cc:
         ipv4_address: 192.168.1.5
-      proxy-net:
+      # NICHT proxy-net: Docker 27 nimmt bei mehreren Netzen das alphabetisch erste als Standardroute; "proxy-net" < "qnet-…"
+      # schickte alle Antworten ins Internet über die QNAP statt über den Router → stille Timeouts von außen (19.12.2026).
+      # proxy-int ist intern (keine Standardroute): docker network create --internal --subnet 10.78.0.0/24 proxy-int
+      proxy-int:
 
 volumes:
   nginx-proxy-manager-data:
@@ -46,6 +49,6 @@ volumes:
 networks:
   qnet-static-eth0-79e6cc:
     external: true
-  proxy-net:
+  proxy-int:
     external: true
 

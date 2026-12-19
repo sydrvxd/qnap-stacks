@@ -43,6 +43,7 @@ services:
     networks:
       - default
       - proxy-net
+      - proxy-int   # intern: NPM ↔ immich-server
     depends_on:
       - redis
       - database
@@ -112,4 +113,6 @@ volumes:
 
 networks:
   proxy-net:
+    external: true
+  proxy-int:
     external: true
