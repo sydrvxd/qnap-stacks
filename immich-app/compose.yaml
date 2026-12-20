@@ -31,7 +31,11 @@ services:
       - ${UPLOAD_LOCATION}:/usr/src/app/upload
       - /etc/localtime:/etc/localtime:ro
       - immich-server-data:/data
+      # seit v4: flüchtiger Zwischenspeicher (z. B. Geodaten), darf verloren gehen
+      - immich-cache:/cache
     environment:
+      # Fotos liegen seit jeher unter dem alten Pfad (DB: /usr/src/app/upload/…); fest, damit v4 nichts umzieht
+      IMMICH_MEDIA_LOCATION: /usr/src/app/upload
       DB_HOSTNAME: database
       DB_USERNAME: ${DB_USERNAME}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -90,17 +94,15 @@ services:
 
   database:
     container_name: immich_postgres
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.3.0-pgvectors0.2.0
+    # 20.12.2026: Umzug Postgres 14 → 19 (Immich v4 braucht neueres VectorChord); das -upgrade-Abbild hebt die
+    # Datenbank beim ersten Start selbst und legt den alten Stand als data/14.bak ab
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
     environment:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_DB: ${DB_DATABASE_NAME}
       POSTGRES_INITDB_ARGS: '--data-checksums'
       DB_STORAGE_TYPE: 'HDD'
-    command: [
-      "postgres",
-      "-c", "shared_preload_libraries=vchord.so,vectors.so"
-    ]
     volumes:
       # Do not edit the next line. If you want to change the database storage location on your system, edit the value of DB_DATA_LOCATION in the stack.env file
       - ${DB_DATA_LOCATION}:/var/lib/postgresql/data
@@ -110,6 +112,7 @@ volumes:
   model-cache:
   immich-redis:
   immich-server-data:
+  immich-cache:
 
 networks:
   proxy-net:
