@@ -37,8 +37,8 @@ services:
       # Wireguard:
       - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY}
       - WIREGUARD_ADDRESSES=${WIREGUARD_ADDRESSES}
-      # nur Ausland (Fabi 25.12.2026); den schnellsten Server waehlt ~/scripts/vpn-fastest.py auf openclaw-srv
-      - SERVER_CITIES=Amsterdam, Brussels, Copenhagen, Zurich, Gothenburg, Malmö, Stockholm, Oslo, Vienna, Prague
+      # nur Ausland (Fabi 25.12.2026); OHNE Leerzeichen (sonst passt nur die erste Stadt); den schnellsten Server waehlt ~/scripts/vpn-fastest.py auf openclaw-srv
+      - SERVER_CITIES=Amsterdam,Brussels,Copenhagen,Zurich,Gothenburg,Malmö,Stockholm,Oslo,Vienna,Prague
       # Timezone for accurate log times
       - TZ=Europe/Berlin
       # Server list updater
