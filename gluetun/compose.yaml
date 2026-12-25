@@ -10,9 +10,6 @@ services:
     devices:
       - /dev/net/tun:/dev/net/tun
     ports:
-      - 8888:8888/tcp # HTTP proxy
-      - 8388:8388/tcp # Shadowsocks
-      - 8388:8388/udp # Shadowsocks
       - 9696:9696   # Prowlarr
       - 8989:8989   # Sonarr
       - 7878:7878   # Radarr
@@ -22,7 +19,6 @@ services:
       - 5005:5005   # UmlautAdaptarr (can be removed if you use the recommended prowlarr+proxy configuration) 
       # - 5006:5006 # UmlautAdaptarr (can be removed if you use the alternative, non-proxy configuration)
       - 6767:6767   # Bazarr
-      - 5007:5007   # MediathekArr Wizard/Web-UI
       - 5055:5055   # Jellyseer
       - 8083:8080   # SABnzbd (seit 25.12.2026 im VPN, Fabis Wunsch)
     volumes:
@@ -45,7 +41,7 @@ services:
       # See https://github.com/qdm12/gluetun-wiki/blob/main/setup/servers.md#update-the-vpn-servers-list
       - UPDATER_PERIOD=24h
       - FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24,10.77.0.0/24,10.78.0.0/24
-      - FIREWALL_INPUT_PORTS=5055,8989,7878,6767,8686,8787,9696,8080,9000,5005,5007,8888
+      - FIREWALL_INPUT_PORTS=5055,8989,7878,6767,8686,8787,9696,8080,5005
 
     networks:
       - default
@@ -74,7 +70,10 @@ services:
   mediathekarr:
     image: pcjones/mediathekarr:beta
     container_name: mediathekarr
-    network_mode: "service:gluetun"
+    # seit 25.12.2026 NICHT im VPN: ARD/ZDF sperren viele Sendungen fuers Ausland (ueber Mullvad kam die Tafel
+    # "nur in Deutschland" statt der Folge). Sonarr/Prowlarr sprechen es als 192.168.1.100:5007 an.
+    ports:
+      - 5007:5007   # MediathekArr (Indexer fuer Prowlarr, Downloader fuer Sonarr, Web-UI)
     environment:
       - PUID=1000
       - PGID=1000
