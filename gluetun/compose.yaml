@@ -24,6 +24,7 @@ services:
       - 6767:6767   # Bazarr
       - 5007:5007   # MediathekArr Wizard/Web-UI
       - 5055:5055   # Jellyseer
+      - 8083:8080   # SABnzbd (seit 25.12.2026 im VPN, Fabis Wunsch)
     volumes:
       - gluetun:/gluetun
     environment:
@@ -36,7 +37,8 @@ services:
       # Wireguard:
       - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY}
       - WIREGUARD_ADDRESSES=${WIREGUARD_ADDRESSES}
-      - SERVER_CITIES=Amsterdam, Gothenburg, Malmö, Oslo
+      # nur Ausland (Fabi 25.12.2026); den schnellsten Server waehlt ~/scripts/vpn-fastest.py auf openclaw-srv
+      - SERVER_CITIES=Amsterdam, Brussels, Copenhagen, Zurich, Gothenburg, Malmö, Stockholm, Oslo, Vienna, Prague
       # Timezone for accurate log times
       - TZ=Europe/Berlin
       # Server list updater
@@ -119,8 +121,8 @@ services:
   sabnzbd:
     image: lscr.io/linuxserver/sabnzbd:latest
     container_name: sabnzbd
-    ports:
-      - 8083:8080
+    # seit 25.12.2026 im VPN (Fabis Wunsch); Port 8083 veroeffentlicht gluetun
+    network_mode: "service:gluetun"
     environment:
       - PUID=1000
       - PGID=1000
@@ -129,9 +131,6 @@ services:
       - sabnzbd-config:/config
       - "/share/ZFS19_DATA/Downloads/sabnzbd/complete:/downloads"
       - "/share/ZFS19_DATA/Downloads/sabnzbd/incomplete:/incomplete-downloads"
-    networks:
-      - default
-      - proxy-net
     restart: unless-stopped
 
   umlautadaptarr:
